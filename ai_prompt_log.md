@@ -166,3 +166,8 @@ Câu 1: Trong fetchData(), bạn cần thêm từ khóa gì trước fetch() đ�
 Câu 2: Trong retry(), bạn sẽ đặt try...catch ở đâu để nếu Fetch thất bại, chương trình vẫn có thể thử lại thay vì dừng hẳn?
 
 Gửi lại hai hàm fetchData() và retry() sau khi sửa. Mình sẽ review tiếp.
+
+# 3. Tại sao phải dùng async/await?
+Vì fetch() là một hàm bất đồng bộ (asynchronous). Nó không trả về dữ liệu ngay lập tức mà trả về một Promise – lời hứa sẽ cung cấp dữ liệu trong tương lai.
+
+Trong bài của bạn, async/await giúp chương trình đợi việc tải dữ liệu hoàn tất trước khi kiểm tra mảng và quyết định có cần retry hay không.

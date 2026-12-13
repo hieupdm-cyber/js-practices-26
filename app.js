@@ -4,16 +4,10 @@ let validOrders = [];
 let totalRevenue = 0;
 
 async function fetchData() {
-    return fetch("orderList.json")
-    .then((response) => {
-        if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        return response.json(); 
-    })
+    await fetch("orderList.json")
+    .then(response => response.json())
     .then((data) => {
         fetchedData = data
-        console.log(data);
     })
     .catch((error) => {
         console.error("Failed to fetch JSON:", error);
@@ -62,9 +56,6 @@ function calculateTotal(orders) {
 
     return total;
 }
-
-calculateTotal(validOrders);
-
 // YÊU CẦU 2: Phân bổ đơn hàng 
 function driverAllocation(orders) {
     const pendingList = orders.filter(order => order.status === "pending");
@@ -76,14 +67,12 @@ function driverAllocation(orders) {
     }
 }
 
-driverAllocation(validOrders);
-
 // YÊU CẦU 3: Thử lại (Retry) khi lấy mảng dữ liệu thất bại
 async function retry() {
     let retryCount = 0;
     do {
         try {
-            fetchedData = await fetchData();
+            await fetchData();
         } catch (error) {
             console.error("Failed to fetch:", error);
             fetchedData = [];
